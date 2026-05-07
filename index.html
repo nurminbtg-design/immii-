@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ajakan Mabar ML 💖</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      background: linear-gradient(135deg, #ff9ad5, #7ec8ff);
+    }
+
+    .container{
+      position:relative;
+      width:90%;
+      max-width:500px;
+      background: rgba(255,255,255,0.2);
+      backdrop-filter: blur(10px);
+      border-radius:25px;
+      padding:40px;
+      text-align:center;
+      box-shadow:0 10px 30px rgba(0,0,0,0.2);
+      color:white;
+    }
+
+    h1{
+      font-size:32px;
+      margin-bottom:15px;
+      text-shadow:2px 2px 5px rgba(0,0,0,0.2);
+    }
+
+    p{
+      font-size:18px;
+      margin-bottom:30px;
+    }
+
+    .stickers{
+      font-size:60px;
+      margin-bottom:20px;
+      animation: float 2s infinite ease-in-out;
+    }
+
+    @keyframes float {
+      0%{ transform: translateY(0px); }
+      50%{ transform: translateY(-10px); }
+      100%{ transform: translateY(0px); }
+    }
+
+    .buttons{
+      position:relative;
+      height:150px;
+    }
+
+    button{
+      border:none;
+      padding:14px 30px;
+      font-size:18px;
+      border-radius:15px;
+      cursor:pointer;
+      transition:0.3s;
+      font-weight:bold;
+    }
+
+    #yesBtn{
+      background:#ff4fa3;
+      color:white;
+      margin-right:20px;
+      box-shadow:0 5px 15px rgba(255,79,163,0.4);
+    }
+
+    #yesBtn:hover{
+      transform:scale(1.1);
+    }
+
+    #noBtn{
+      position:absolute;
+      background:#4fa8ff;
+      color:white;
+      left:55%;
+      top:0;
+      box-shadow:0 5px 15px rgba(79,168,255,0.4);
+    }
+
+    .message{
+      margin-top:25px;
+      font-size:22px;
+      font-weight:bold;
+      color:#fff;
+      text-shadow:1px 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .heart{
+      position:absolute;
+      color:white;
+      animation:fall linear forwards;
+      font-size:20px;
+    }
+
+    @keyframes fall{
+      to{
+        transform:translateY(100vh);
+        opacity:0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="stickers">
+      🎮💖✨
+    </div>
+
+    <h1>AYO MABAR ML!</h1>
+    <p>Mau mabar Mobile Legends bareng aku gak? 😆</p>
+
+    <div class="buttons">
+      <button id="yesBtn">Ya 💕</button>
+      <button id="noBtn">Tidak 😜</button>
+    </div>
+
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+
+    // Tombol tidak kabur
+    noBtn.addEventListener("mouseover", () => {
+      const maxX = window.innerWidth - 120;
+      const maxY = window.innerHeight - 80;
+
+      const randomX = Math.floor(Math.random() * maxX);
+      const randomY = Math.floor(Math.random() * maxY);
+
+      noBtn.style.left = randomX + "px";
+      noBtn.style.top = randomY + "px";
+      noBtn.style.position = "fixed";
+    });
+
+    // Jika tekan ya
+    yesBtn.addEventListener("click", () => {
+      message.innerHTML = "YEEAAAYY 😍🔥 Gas push rank sekarang juga!";
+      createHearts();
+    });
+
+    // Efek hati jatuh
+    function createHearts(){
+      for(let i = 0; i < 30; i++){
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+
+        heart.style.left = Math.random() * window.innerWidth + "px";
+        heart.style.top = "-20px";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
